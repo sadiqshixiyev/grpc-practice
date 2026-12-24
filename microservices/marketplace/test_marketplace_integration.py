@@ -64,3 +64,15 @@ def test_fastapi_validation(query):
     with pytest.raises(HTTPError) as error:
         urlopen(f"{API}?{query}", timeout=5)
     assert error.value.code == 422
+
+
+def test_swagger_uses_local_assets():
+    with urlopen(f"{BASE_URL}/docs", timeout=5) as response:
+        page = response.read().decode()
+    for asset in ("swagger-ui.css", "swagger-ui-bundle.js"):
+        path = f"/static-offline-docs/{asset}"
+        assert path in page
+        with urlopen(BASE_URL + path, timeout=5) as response:
+            assert response.status == 200 and response.read(1)
+    with urlopen(f"{BASE_URL}/openapi.json", timeout=5) as response:
+        assert "/api/v1/recommendations" in json.load(response)["paths"]

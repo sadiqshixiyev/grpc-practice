@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 import grpc
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
+from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, Field
 from recommendations_pb2 import BookCategory, RecommendationRequest
 from recommendations_pb2_grpc import RecommendationsStub
@@ -39,7 +40,7 @@ async def lifespan(app: FastAPI):
         yield
 
 
-app = FastAPI(title="Marketplace", version="1.1.0", lifespan=lifespan)
+app = FastAPIOffline(title="Marketplace", version="1.1.0", lifespan=lifespan)
 
 
 async def fetch_recommendations(

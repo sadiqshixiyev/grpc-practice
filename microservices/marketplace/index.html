@@ -25,7 +25,7 @@
          box-shadow: inset 0 -4px #0002, 2px 5px 0 #ddd6c5, 4px 10px 15px #242b231a }
     li span { font: 13px monospace; letter-spacing: .12em; color: var(--ink) }
     strong { display: block; position: relative; z-index: 1; margin-top: 9%;
-             font: 500 clamp(18px, 2.45vw, 30px)/1.08 Georgia, serif; text-wrap: balance }
+             overflow-wrap: anywhere; font: 500 clamp(18px, 2.45vw, 30px)/1.08 Georgia, serif; text-wrap: balance }
     li::before, li::after { content: ""; position: absolute; width: 88%; aspect-ratio: 1;
              background: var(--ink); border-radius: 50%; left: 18%; bottom: -34% }
     li::after { left: 42%; bottom: -32%; background: var(--paper) }
@@ -50,7 +50,7 @@
     <b><svg width="26" height="26" viewBox="0 0 26 26" fill="#b94a28" aria-hidden="true">
       <path d="M1 3q6 0 11 3v18q-5-3-11-3zM25 3q-6 0-11 3v18q5-3 11-3z"/>
     </svg>Marketplace</b>
-    <a href="/docs">Swagger UI ↗</a>
+    <a href="/docs">Swagger UI <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9"/></svg></a>
   </header>
   <main>
     <h1>Что почитать?</h1>
@@ -59,7 +59,7 @@
   </main>
   <footer>
     <a href="/?category=$category">↻ Обновить подборку</a>
-    <a href="/api/v1/recommendations?user_id=1&amp;category=$category">Запросить JSON ↗</a>
+    <a href="/api/v1/recommendations?user_id=1&amp;category=$category">Запросить JSON <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9"/></svg></a>
   </footer>
 </body>
 </html>
