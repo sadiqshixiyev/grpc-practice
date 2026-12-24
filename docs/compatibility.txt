@@ -1,0 +1,15 @@
+Recommendations service listening on 50051
+INFO:     Started server process [2784]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8812 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37180 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+200 [{'id': 6, 'title': "Ender's Game"}, {'id': 7, 'title': 'Dune'}]
+INFO:     127.0.0.1:37186 - "GET / HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:37202 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+.                                                                       [100%]
+2 passed in 0.03s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2784]

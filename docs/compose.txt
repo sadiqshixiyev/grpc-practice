@@ -1,0 +1,33 @@
+SERVICE           STATUS                    PORTS
+marketplace       Up 59 seconds (healthy)   127.0.0.1:8765->8000/tcp
+recommendations   Up 2 minutes (healthy)    50051/tcp
+.......                                                                  [100%]
+7 passed in 0.07s
+...........                                                              [100%]
+11 passed in 0.06s
+[{"id":8,"title":"Solaris"},{"id":7,"title":"Dune"}] HTTP 200
+ Container grpc-practice-recommendations-1  Stopping
+ Container grpc-practice-recommendations-1  Stopped
+{"detail":"Recommendations service is unavailable"} HTTP 503
+/openapi.json HTTP 200
+ Container grpc-practice-recommendations-1  Starting
+ Container grpc-practice-recommendations-1  Started
+[{"id":2,"title":"Murder on the Orient Express"},{"id":3,"title":"The Hound of the Baskervilles"},{"id":4,"title":"The Name of the Rose"}] HTTP 200
+marketplace-1  | INFO:     127.0.0.1:51550 - "GET /static-offline-docs/swagger-ui.css HTTP/1.1" 200 OK
+marketplace-1  | INFO:     127.0.0.1:51558 - "GET /static-offline-docs/swagger-ui-bundle.js HTTP/1.1" 200 OK
+marketplace-1  | INFO:     127.0.0.1:51562 - "GET /openapi.json HTTP/1.1" 200 OK
+marketplace-1  | INFO:     172.18.0.1:38710 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2&exclude_ids=5&exclude_ids=6 HTTP/1.1" 200 OK
+marketplace-1  | INFO:     127.0.0.1:51574 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 200 OK
+marketplace-1  | INFO:     172.18.0.1:38724 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 503 Service Unavailable
+marketplace-1  | INFO:     172.18.0.1:38732 - "GET /openapi.json HTTP/1.1" 200 OK
+marketplace-1  | INFO:     172.18.0.1:38740 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 200 OK
+ Container grpc-practice-marketplace-1  Stopping
+ Container grpc-practice-marketplace-1  Stopped
+ Container grpc-practice-marketplace-1  Removing
+ Container grpc-practice-marketplace-1  Removed
+ Container grpc-practice-recommendations-1  Stopping
+ Container grpc-practice-recommendations-1  Stopped
+ Container grpc-practice-recommendations-1  Removing
+ Container grpc-practice-recommendations-1  Removed
+ Network grpc-practice_default  Removing
+ Network grpc-practice_default  Removed

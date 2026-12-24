@@ -1,0 +1,170 @@
+id: 1
+title: "Solaris"
+authors {
+  name: "Stanisław Lem"
+  birth_year: 1921
+}
+genre: GENRE_FICTION
+attributes {
+  key: "publisher"
+  value: "MON"
+}
+attributes {
+  key: "language"
+  value: "pl"
+}
+published_at {
+  seconds: -283996800
+}
+isbn: "978-0-15-602760-1"
+
+bytes 100 байт
+08 01 12 07 53 6f 6c 61 72 69 73 1a 13 0a 0e 53 74 61 6e 69 73 c5 82 61 77 20 4c 65 6d 10 81 0f 20 01 2a 10 0a 09 70 75 62 6c 69 73 68 65 72 12 03 4d 4f 4e 2a 0e 0a 08 6c 61 6e 67 75 61 67 65 12 02 70 6c 32 0b 08 80 9b ca f8 fe ff ff ff ff 01 3a 11 39 37 38 2d 30 2d 31 35 2d 36 30 32 37 36 30 2d 31
+Объекты равны: True
+Заголовок после разбора: Solaris
+{"id": "1", "title": "Solaris", "authors": [{"name": "Stanis\u0142aw Lem", "birthYear": 1921}], "genre": "GENRE_FICTION", "attributes": {"language": "pl", "publisher": "MON"}, "publishedAt": "1961-01-01T00:00:00Z", "isbn": "978-0-15-602760-1"}
+
+JSON:     243 байт
+protobuf: 100 байт
+1961-01-01T00:00:00Z
+protobuf:   49566 байт
+JSON:      152597 байт  (в 3.1 раза больше)
+
+Сериализация: protobuf 0.050 мс, json 0.697 мс
+Разбор:        protobuf 0.067 мс, json 0.690 мс
+'' 0 0 [] {}
+Пустое сообщение занимает 0 байт
+published_at задано? False
+birth_year задано? False
+birth_year задано после присваивания 0? True
+ValueError: Field library.v1.Book.title does not have presence.
+Задано: isbn
+Задано: ebook_url | isbn теперь: ''
+                      '1' → TypeError: 'str' object cannot be interpreted as an integer
+   1180591620717411303424 → ValueError: Value out of range: 1180591620717411303424
+                      1.5 → TypeError: 'float' object cannot be interpreted as an integer
+AttributeError: Fail to convert to Timestamp. Expected a datetime like object got Timestamp : utctimetuple
+1970-01-01 00:00:00
+поле  1  VARINT  1
+поле  2  LEN     b'Solaris'
+поле  3  LEN     b'\n\x0eStanis\xc5\x82aw Lem\x10\x81\x0f'
+поле  4  VARINT  1
+поле  5  LEN     b'\n\tpublisher\x12\x03MON'
+поле  5  LEN     b'\n\x08language\x12\x02pl'
+поле  6  LEN     b'\x08\x80\x9b\xca\xf8\xfe\xff\xff\xff\xff\x01'
+поле  7  LEN     b'978-0-15-602760-1'
+  поле  1  LEN     b'Stanis\xc5\x82aw Lem'
+  поле  2  VARINT  1921
+a = 300                   3 байт: 08 ac 02
+a = 150                   3 байт: 08 96 01
+b = 'testing'             9 байт: 12 07 74 65 73 74 69 6e 67
+negative = -1 (int32)    11 байт: 18 ff ff ff ff ff ff ff ff ff 01
+zigzag = -1 (sint32)      2 байт: 20 01
+zigzag = 1 (sint32)       2 байт: 20 02
+nums = [1, 2, 300]        6 байт: 2a 04 01 02 ac 02
+v1 читает данные v2: id: 1
+name: "Ann"
+
+После пересылки через старый код: id: 1
+name: "Ann"
+email: "ann@example.com"
+
+v2 читает данные v1: id: 2
+name: "Bob"
+ email = ''
+id = 3 | name = 0
+
+--- greeter (127.0.0.1:50051) ---
+Server started, listening on 50051
+Will try to greet world ...
+Greeter client received: Hello, you!
+Greeter client received: Hello again, you!
+— You're Heisenberg.
+— You're goddamn right.
+Goodbye, you!
+Вызов с ошибочным типом сообщения
+— You're Heisenberg.
+— You're goddamn right.
+
+--- stats (127.0.0.1:50053) ---
+ 0.0 с: 5
+ 0.2 с: 4
+ 0.4 с: 3
+ 0.6 с: 2
+ 0.8 с: 1
+ 1.0 с: 0
+Сумма 16.5 из 4 чисел
+  → отправляем 10
+  ← среднее после 1 чисел: 10.0
+  → отправляем 20
+  ← среднее после 2 чисел: 15.0
+  → отправляем 30
+  ← среднее после 3 чисел: 20.0
+  → отправляем 40
+  ← среднее после 4 чисел: 25.0
+20 19 18 17
+Вызов завершён: StatusCode.CANCELLED
+Ошибка: StatusCode.INVALID_ARGUMENT — start must be >= 0
+
+--- library (127.0.0.1:50052) ---
+BuildReport: клиент больше не ждёт, прекращаем работу
+Solaris — Stanisław Lem
+Метаданные ответа: {'x-request-id': 'req-42', 'x-served-by': 'library-1'}
+id=2: A Brief History of Time
+id=999: NOT_FOUND — Book 999 not found
+id=0: INVALID_ARGUMENT — id must be positive
+1 Solaris
+4 Roadside Picnic
+без токена          0.0 с  UNAUTHENTICATED — Missing or invalid token
+короткий дедлайн    0.5 с  DEADLINE_EXCEEDED — Deadline Exceeded
+успех               1.0 с  OK: 4 книги, {'GENRE_SCIENCE': 1, 'GENRE_FICTION': 2, 'GENRE_HISTORY': 1}
+После AddBooks: 6 {'GENRE_SCIENCE': 2, 'GENRE_FICTION': 3, 'GENRE_HISTORY': 1}
+id=1: Solaris
+id=2: A Brief History of Time
+id=3: The Guns of August
+id=4: Roadside Picnic
+id=42: NOT_FOUND
+grpc.reflection.v1alpha.ServerReflection
+library.v1.LibraryService
+library.v1.LibraryService is a service:
+service LibraryService {
+  rpc AddBooks ( stream .library.v1.Book ) returns ( .library.v1.Report );
+  rpc BuildReport ( .library.v1.BuildReportRequest ) returns ( .library.v1.Report );
+  rpc GetBook ( .library.v1.GetBookRequest ) returns ( .library.v1.Book );
+  rpc ListBooks ( .library.v1.ListBooksRequest ) returns ( stream .library.v1.Book );
+}
+{
+  "id": "1",
+  "title": "Solaris",
+  "authors": [
+    {
+      "name": "Stanisław Lem"
+    }
+  ],
+  "genre": "GENRE_FICTION"
+}
+{
+  "id": "1",
+  "title": "Solaris",
+  "authors": [
+    {
+      "name": "Stanisław Lem"
+    }
+  ],
+  "genre": "GENRE_FICTION"
+}
+{
+  "id": "4",
+  "title": "Roadside Picnic",
+  "authors": [
+    {
+      "name": "Arkady and Boris Strugatsky"
+    }
+  ],
+  "genre": "GENRE_FICTION"
+}
+{
+  "id": "5",
+  "title": "Dune",
+  "genre": "GENRE_FICTION"
+}

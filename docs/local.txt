@@ -1,0 +1,36 @@
+Recommendations service listening on 50051
+INFO:     Started server process [7748]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8766 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59656 - "GET /openapi.json HTTP/1.1" 200 OK
+Marketplace http://127.0.0.1:8766/  •  Swagger UI http://127.0.0.1:8766/docs
+INFO:     127.0.0.1:59672 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+user_id=1&category=science_fiction&max_results=2 200 [{'id': 7, 'title': 'Dune'}, {'id': 6, 'title': "Ender's Game"}]
+INFO:     127.0.0.1:59680 - "GET /api/v1/recommendations?user_id=1&max_results=50 HTTP/1.1" 422 Unprocessable Entity
+user_id=1&max_results=50 422 {'detail': [{'type': 'less_than_equal', 'loc': ['query', 'max_results'], 'msg': 'Input should be less than or equal to 10', 'input': '50', 'ctx': {'le': 10}}]}
+INFO:     127.0.0.1:59682 - "GET /api/v1/recommendations?user_id=0 HTTP/1.1" 400 Bad Request
+user_id=0 400 {'detail': 'user_id must be positive'}
+.....INFO:     127.0.0.1:59696 - "GET / HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:59702 - "GET /?category=self_help HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:59712 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:59720 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&exclude_ids=5&exclude_ids=6 HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:59728 - "GET /api/v1/recommendations?user_id=0 HTTP/1.1" 400 Bad Request
+.INFO:     127.0.0.1:59738 - "GET /api/v1/recommendations?user_id=1&max_results=50 HTTP/1.1" 422 Unprocessable Entity
+.INFO:     127.0.0.1:59748 - "GET /api/v1/recommendations?user_id=1&category=other HTTP/1.1" 422 Unprocessable Entity
+.INFO:     127.0.0.1:59750 - "GET /api/v1/recommendations?category=mystery HTTP/1.1" 422 Unprocessable Entity
+.INFO:     127.0.0.1:59762 - "GET /api/v1/recommendations?user_id=2147483648 HTTP/1.1" 422 Unprocessable Entity
+.INFO:     127.0.0.1:59766 - "GET /api/v1/recommendations?user_id=1&exclude_ids=2147483648 HTTP/1.1" 422 Unprocessable Entity
+.INFO:     127.0.0.1:59768 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59772 - "GET /static-offline-docs/swagger-ui.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59774 - "GET /static-offline-docs/swagger-ui-bundle.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59788 - "GET /openapi.json HTTP/1.1" 200 OK
+........                                                  [100%]
+23 passed in 0.22s
+INFO:     127.0.0.1:59794 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 503 Service Unavailable
+После остановки Recommendations 503 {'detail': 'Recommendations service is unavailable'}
+INFO:     127.0.0.1:59806 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7748]
