@@ -1,0 +1,4 @@
+-r microservices/recommendations/requirements.txt
+-r microservices/marketplace/requirements.txt
+grpcio-reflection==1.78.0
+requests==2.33.1

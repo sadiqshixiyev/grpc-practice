@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Books For You</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0 auto; padding: 0 6vw; max-width: 1150px; background: #faf8f1;
+           color: #172f2c; font: 16px/1.45 Arial, sans-serif }
+    header, footer, nav { display: flex; align-items: center; gap: 1.6em; flex-wrap: wrap }
+    header, footer { justify-content: space-between; padding: 22px 0 }
+    header { border-bottom: 1px solid #c9cfc5 }
+    header b { display: flex; gap: 10px; align-items: center; font: bold 23px Georgia, serif }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px }
+    h1 { margin: 40px 0 20px; font: 500 clamp(36px, 5vw, 58px)/1.07 Georgia, serif;
+         letter-spacing: -.04em }
+    nav a { padding: 7px 0; text-decoration: none; border-bottom: 3px solid transparent }
+    nav a:hover, nav a[aria-current=true] { border-color: #b94a28; color: #9c381d }
+    ul { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none;
+         gap: clamp(24px, 5vw, 64px); padding: 0; margin: 38px 0 44px }
+    li { --paper: #184845; --ink: #e8ba6a; position: relative; overflow: hidden;
+         border-radius: 2px 6px 6px 2px; padding: 9% 9% 0 13%; aspect-ratio: .74;
+         color: #fff9e6; background: linear-gradient(90deg, #0003, transparent 4%, #0002 5%, transparent 6%), var(--paper);
+         box-shadow: inset 0 -4px #0002, 2px 5px 0 #ddd6c5, 4px 10px 15px #242b231a }
+    li span { font: 13px monospace; letter-spacing: .12em; color: var(--ink) }
+    strong { display: block; position: relative; z-index: 1; margin-top: 9%;
+             font: 500 clamp(18px, 2.45vw, 30px)/1.08 Georgia, serif; text-wrap: balance }
+    li::before, li::after { content: ""; position: absolute; width: 88%; aspect-ratio: 1;
+             background: var(--ink); border-radius: 50%; left: 18%; bottom: -34% }
+    li::after { left: 42%; bottom: -32%; background: var(--paper) }
+    li:nth-child(2) { --paper: #af4123; --ink: #ffcc8f }
+    li:nth-child(2)::before { left: 6%; bottom: -36%; background: repeating-radial-gradient(var(--ink) 0 2%, transparent 2% 5%) }
+    li:nth-child(2)::after { display: none }
+    li:nth-child(3) { --paper: #243856; --ink: #a9c7eb }
+    li:nth-child(3)::before { left: -21%; bottom: -28% }
+    li:nth-child(3)::after { left: 37%; bottom: -31%; background: #d49858; opacity: .9 }
+    footer { border-top: 1px solid #c9cfc5; font-size: 15px }
+    @media (max-width: 700px) {
+      body { max-width: 460px }
+      nav { gap: .85em; font-size: 14px }
+      ul { grid-template-columns: 1fr; margin-top: 26px; padding: 0 6% }
+      strong { font-size: clamp(24px, 7vw, 34px) }
+      header, footer { gap: 12px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <b><svg width="26" height="26" viewBox="0 0 26 26" fill="#b94a28" aria-hidden="true">
+      <path d="M1 3q6 0 11 3v18q-5-3-11-3zM25 3q-6 0-11 3v18q5-3 11-3z"/>
+    </svg>Marketplace</b>
+    <a href="/docs">Swagger UI ↗</a>
+  </header>
+  <main>
+    <h1>Что почитать?</h1>
+    <nav aria-label="Категории">$tabs</nav>
+    <ul>$items</ul>
+  </main>
+  <footer>
+    <a href="/?category=$category">↻ Обновить подборку</a>
+    <a href="/api/v1/recommendations?user_id=1&amp;category=$category">Запросить JSON ↗</a>
+  </footer>
+</body>
+</html>
